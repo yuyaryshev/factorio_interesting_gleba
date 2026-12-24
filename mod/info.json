@@ -1,0 +1,9 @@
+{
+  "name": "interesting-gleba",
+  "version": "0.1.0",
+  "title": "Interesting Gleba",
+  "author": "yuyaryshev",
+  "factorio_version": "2.1",
+  "dependencies": ["base >= 2.1.28", "space-age >= 2.1.28"],
+  "description": "Hand-harvest mineral trees in blue wetlands, store surplus crops, restart your biochambers and master the freshness challenge."
+}
