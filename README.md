@@ -4,9 +4,11 @@ A Factorio 2.1.28 + Space Age mod. Look for mixed ore in Gleba’s blue wetlands
 
 Use the fruit shortcut or `/ig-guide` for the English or Russian field guide, storage comparisons and your force’s freshness challenge progress. Use the pectin shortcut while carrying pectin barrels near growing trees. An agricultural tower can take over planting once you unlock agriculture.
 
+Dry whole yumako or bioflux in a stone, steel or electric furnace. Fuel burner furnaces before inserting yumako and collect the seeds from the second output. Add four barrels of pectin to either artificial soil recipe for 12 tiles instead of 10, keeping all regular ingredients.
+
 ## Build and install
 
-Run `python tools/build.py` with Python 3.8 or newer. Put the resulting `dist/interesting-gleba_0.1.0.zip` in your Factorio mods directory and enable Space Age. The ZIP contains only the runtime files in `mod/`. Mineral trees generate in new chunks on Gleba. For the starting ore trail, use a save that has not generated Gleba yet.
+Run `python tools/build.py` with Python 3.8 or newer. Put the resulting `dist/interesting-gleba_0.1.1.zip` in your Factorio mods directory and enable Space Age. The ZIP contains only the runtime files in `mod/`. Mineral trees generate in new chunks on Gleba. For the starting ore trail, use a save that has not generated Gleba yet.
 
 ## Development
 

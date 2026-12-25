@@ -3,19 +3,7 @@ local challenge=require("scripts.challenge")
 script.on_init(challenge.init)
 script.on_configuration_changed(challenge.init)
 
-local ores={"iron-ore","copper-ore","coal","stone"}
-script.on_event(defines.events.on_chunk_generated,function(e)
-  local s,p=e.surface,e.position
-  if not s.planet or s.planet.name~="gleba" or p.x < -10 or p.x>=10 or p.y < -10 or p.y>=10 then return end
-  for _,tree in pairs(s.find_entities_filtered{area=e.area,name="ig-mineral-tree"}) do
-    local pos=tree.valid and tree.position
-    if pos and math.floor(pos.x/32)==p.x and math.floor(pos.y/32)==p.y
-      and pos.x^2+pos.y^2<=320^2 and s.get_tile(pos).name=="wetland-blue-slime"
-      and s.count_entities_filtered{type="resource",position=pos,radius=0.8,limit=1}==0 then
-      s.create_entity{name="ig-trace-"..ores[math.random(4)],position=pos,amount=math.random(1,9)}
-    end
-  end
-end)
+script.on_event(defines.events.on_chunk_generated,require("scripts.deposits"))
 
 local ripen=require("scripts.ripen")
 script.on_event({defines.events.on_player_selected_area,defines.events.on_player_alt_selected_area},function(e)

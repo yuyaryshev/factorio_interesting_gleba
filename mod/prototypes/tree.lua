@@ -2,6 +2,7 @@ local tree=table.deepcopy(data.raw.plant["tree-plant"])
 tree.name="ig-mineral-tree"
 tree.localised_name=nil
 tree.growth_ticks=5*60*60
+tree.harvest_emissions=table.deepcopy(data.raw.plant["yumako-tree"].harvest_emissions)
 tree.minable.results={
   {type="item",name="wood",amount=60},
   {type="item",name="ig-mineral-fruit",amount=50},
@@ -17,7 +18,7 @@ tree.autoplace={
   probability_expression="min(0.13, 0.19 * (gleba_plants_noise_b - 0.48) * control:gleba_plants:size)",
   richness_expression=1
 }
--- Give the one-tile ore marks contrast against the surrounding canopy.
+-- Give the scattered ores contrast against the surrounding canopy.
 tree.map_color={0.17,0.42,0.50,0.40}
 tree.agricultural_tower_tint={primary={0.35,0.72,1},secondary={1,0.42,0.15}}
 tree.colors={{1,1,1}}

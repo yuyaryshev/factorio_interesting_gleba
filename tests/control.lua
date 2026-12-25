@@ -31,22 +31,40 @@ script.on_event(defines.events.on_tick,function(e)
     local trees=s.find_entities_filtered{name="ig-mineral-tree"}
     local specimen
     local nearby, deposits,amount=0,0,0
+    local traces={"ig-trace-coal","ig-trace-stone","ig-trace-iron-ore","ig-trace-copper-ore"}
+    local centres={}
     for _,t in ipairs(trees) do
       local p=t.position
       if p.x^2+p.y^2<=320^2 then
         nearby=nearby+1
         specimen=specimen or t
         assert(s.get_tile(p).name=="wetland-blue-slime")
-        for _,ore in pairs(s.find_entities_filtered{type="resource",position=p,radius=0.8}) do
+        local x,y=math.floor(p.x)+0.5,math.floor(p.y)+0.5
+        for _,ore in pairs(s.find_entities_filtered{type="resource",position={x,y}}) do
+          centres[x..","..y]=ore.name
           assert(ore.amount>=1 and ore.amount<=9 and ore.name:find("ig-trace-",1,true),ore.name.." "..ore.amount)
           deposits=deposits+1
-          amount=amount+ore.amount
         end
       end
     end
-    report("trees="..#trees.." nearby="..nearby.." deposits="..deposits.." amount="..amount.." blue="..s.count_tiles_filtered{name="wetland-blue-slime"})
-    report("ore total="..s.count_entities_filtered{type="resource",name={"ig-trace-coal","ig-trace-stone","ig-trace-iron-ore","ig-trace-copper-ore"}})
     assert(nearby==deposits and nearby>0)
+    local outer=0
+    local occupied={}
+    for _,ore in pairs(s.find_entities_filtered{name=traces}) do
+      local p=ore.position
+      local key=p.x..","..p.y
+      assert(not occupied[key],"overlapping ores")
+      occupied[key]=true
+      local best=math.huge
+      for x=-3,3 do for y=-3,3 do
+        if centres[(p.x+x)..","..(p.y+y)]==ore.name then best=math.min(best,x*x+y*y) end
+      end end
+      assert(best<=9,"ore outside three-tile radius "..key)
+      if best==9 then outer=outer+1 end
+      amount=amount+ore.amount
+    end
+    assert(outer>0 and amount>nearby and amount<=9*nearby)
+    report("trees="..#trees.." nearby="..nearby.." centres="..deposits.." amount="..amount.." at radius 3="..outer)
     F.start(s,specimen)
     plot(s)
     F.tower(s)

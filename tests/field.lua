@@ -9,6 +9,7 @@ function F.start(s,t)
   assert(not f.recipes["agricultural-tower"].enabled)
   assert(f.recipes["ig-sort"].enabled and f.recipes["ig-cold-fruit"].enabled)
   assert(not f.recipes.biochamber.enabled)
+  local spores=s.get_pollution(pos)
   local inv=game.create_inventory(10)
   if p then
     local spot=assert(s.find_non_colliding_position("character",pos,8,0.5))
@@ -25,7 +26,9 @@ function F.start(s,t)
   end
   assert(inv.get_item_count("ig-mineral-seed")==1 and inv.get_item_count("ig-mineral-fruit")==50 and inv.get_item_count("wood")==60)
   if not p then inv.destroy() end
-  log("IG-harvest OK player="..tostring(p~=nil))
+  log("IG-harvest OK player="..tostring(p~=nil).." spores="..(s.get_pollution(pos)-spores))
+  assert(s.get_pollution(pos)-spores==15)
+  assert(prototypes.entity["ig-mineral-tree"].harvest_emissions.spores==15)
   local drill={name="electric-mining-drill",position=pos,force="player"}
   local can=s.can_place_entity(drill)
   local tiles={}
@@ -37,7 +40,7 @@ function F.start(s,t)
   s.set_tiles(tiles,true)
   log("IG-drill wet="..tostring(can).." landfill="..tostring(s.can_place_entity(drill)))
   assert(s.can_place_entity(drill))
-  assert(s.count_entities_filtered{position=pos,radius=0.8,type="resource"}==1)
+  assert(s.count_entities_filtered{position={math.floor(pos.x)+0.5,math.floor(pos.y)+0.5},type="resource"}==1)
   f.chart(s,{{-320,-320},{320,320}})
 end
 
@@ -65,7 +68,8 @@ function F.tick(t)
     if out.get_item_count("ig-mineral-seed")==1 then
       assert(out.get_item_count("ig-mineral-fruit")==50 and out.get_item_count("wood")==60)
       storage.rounds=storage.rounds+1
-      log("IG-tower harvest "..storage.rounds)
+      assert(tower.surface.count_entities_filtered{position=tower.position,radius=10,type="resource"}==0)
+      log("IG-tower harvest "..storage.rounds.." no new ore, spores="..tower.surface.get_total_pollution())
       out.clear()
       tower.get_inventory(defines.inventory.agricultural_tower_input).insert{name="ig-mineral-seed",count=1}
     end

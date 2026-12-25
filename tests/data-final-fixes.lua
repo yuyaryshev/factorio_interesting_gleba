@@ -15,6 +15,23 @@ for i,v in ipairs(tree.variations) do
   assert(v.overlay.frame_count==orig.leaves.frame_count)
   assert(v.shadow.filenames[1]==orig.shadow.filenames[1])
 end
+for _,base in ipairs{"yumako-tree","jellystem"} do
+  assert(tree.harvest_emissions.spores==data.raw.plant[base].harvest_emissions.spores)
+end
+for _,crop in ipairs{"yumako","jellynut"} do
+  local name="artificial-"..crop.."-soil"
+  local alt="ig-"..name
+  for _,ingredient in ipairs(r[name].ingredients) do
+    assert(input(alt,ingredient.name).amount==ingredient.amount)
+  end
+  assert(input(alt,"ig-pectin-barrel").amount==4)
+  assert(output(alt,name).amount==output(name,name).amount+2)
+end
+for _,crop in ipairs{"yumako","bioflux"} do
+  local recipe=r["ig-dry-"..crop]
+  assert(#recipe.categories==1 and recipe.categories[1]=="smelting")
+  assert(recipe.main_product=="ig-dried-"..crop and not recipe.icon and not recipe.icons)
+end
 assert(item["ig-mineral-fruit"].spoil_ticks==2160000)
 assert(item["ig-stabilized-nutrients"].spoil_ticks==864000)
 for _,name in ipairs{"dried-yumako","dried-bioflux","press-cake","stabilized-pentapod-egg","mineral-seed","pectin-barrel"} do

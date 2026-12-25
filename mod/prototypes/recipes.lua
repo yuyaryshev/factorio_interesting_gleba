@@ -45,13 +45,9 @@ recipe("jellynut","cold-pectin",both,4,{solid("nutrients",5),solid(jar),solid("i
 
 local dry="ig-dried-yumako"
 local stock="ig-dried-bioflux"
-recipe("yumako","dry-yumako",both,2,{solid("yumako")},{solid(dry),solid("yumako-seed",1,0.02)},true)
-recipe("bioflux","dry-bioflux",both,2,{solid("bioflux")},{exact(stock)})
-for _,crop in ipairs{"yumako","bioflux"} do
-  local r=data.raw.recipe["ig-dry-"..crop]
-  r.icon="__interesting-gleba__/graphics/icons/stored-dried-"..crop..".png"
-  r.icon_size=400
-end
+-- The primary product supplies the recipe icon, including for the two-output recipe.
+recipe("yumako","dry-yumako",{"smelting"},2,{solid("yumako")},{solid(dry),solid("yumako-seed",1,0.02)},true)
+recipe("bioflux","dry-bioflux",{"smelting"},2,{solid("bioflux")},{exact(stock)})
 for _,v in ipairs{{"yumako",dry,5,5},{"bioflux",stock,5,10},{"jellynut","ig-press-cake",1,3}} do
   local r=recipe(v[1],"feed-"..v[1],both,2,{solid(v[2],v[3])},{solid("nutrients",v[4])},true)
   local source=data.raw.item[v[2]]
@@ -81,8 +77,9 @@ for _,crop in ipairs{"yumako","jellynut"} do
   soil.name="ig-"..name
   soil.localised_name={"recipe-name.ig-"..name}
   soil.auto_recycle=false
-  for i,ing in ipairs(soil.ingredients) do
-    if ing.name=="nutrients" then soil.ingredients[i]=solid(jar,4) end
+  table.insert(soil.ingredients,solid(jar,4))
+  for _,product in ipairs(soil.results) do
+    if product.name==name then product.amount=product.amount+2 end
   end
   data:extend{soil}
   unlock("artificial-soil",soil.name)

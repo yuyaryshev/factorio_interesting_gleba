@@ -36,6 +36,27 @@ function M.start()
   for _,e in pairs(s.find_entities_filtered{area={{-46,26},{46,62}}}) do e.destroy() end
   s.set_tiles(tiles,true)
   storage.machines={}
+  storage.dryers={}
+  for i,name in ipairs{"stone-furnace","steel-furnace","electric-furnace"} do
+    for j,crop in ipairs{"yumako","bioflux"} do
+      local e=assert(s.create_entity{name=name,position={-40+i*6,45+j*6},force=f})
+      if e.burner then e.get_fuel_inventory().insert{name="coal",count=10} end
+      give(e,crop,50)
+      table.insert(storage.dryers,{e=e,crop=crop})
+    end
+  end
+  storage.soils={}
+  for _,crop in ipairs{"yumako","jellynut"} do
+    local name="artificial-"..crop.."-soil"
+    for _,prefix in ipairs{"","ig-"} do
+      local e=machine(prefix..name,"assembling-machine-2")
+      give(e,crop.."-seed",2)
+      give(e,"landfill",5)
+      give(e,"nutrients",50)
+      if prefix=="ig-" then give(e,"ig-pectin-barrel",4) end
+      table.insert(storage.soils,{e=e,name=name,count=prefix=="ig-" and 12 or 10})
+    end
+  end
   storage.assays={}
   for i=1,20 do storage.assays[i]=machine("ig-challenge") end
   storage.stale={}
@@ -100,6 +121,7 @@ end
 
 function M.tick(t)
   for _,e in ipairs(storage.machines) do if not e.burner then e.energy=1e7 end end
+  for _,v in ipairs(storage.dryers) do if not v.e.burner then v.e.energy=1e7 end end
   if t%10==0 then
     for i,e in ipairs(storage.assays) do
       local target=i==20 and 73 or 75
@@ -131,7 +153,8 @@ function M.tick(t)
     end
   end
   if t==700 then
-    assert(storage.rounds==2)
+    for _,v in ipairs(storage.soils) do assert(got(v.e,v.name)==v.count,v.name) end
+    report("both soils 10/12")
     for b,pair in pairs(storage.metal) do
       assert(got(pair[1],b)==2 and got(pair[2],b)==4)
     end
@@ -149,11 +172,19 @@ function M.tick(t)
     report("assays "..storage.assays[1].products_finished.." stale "..storage.stale[1].products_finished)
   end
   if t==3200 then
+    assert(storage.rounds==2)
     assert(got(storage.early["assembling-machine-1"],"ig-stabilized-nutrients")==20)
     assert(got(storage.early.biochamber,"ig-stabilized-nutrients")==30)
     report("early fuel 20/30")
     report("sort "..storage.sort.products_finished.." "..serpent.line(storage.sort.get_output_inventory().get_contents()))
     assert(storage.sort.products_finished==20)
+  end
+  if t==6600 then
+    for _,v in ipairs(storage.dryers) do
+      local n=got(v.e,"ig-dried-"..v.crop)
+      report(v.e.name.." dried "..v.crop.." "..n.." seeds "..got(v.e,"yumako-seed"))
+      assert(n==50,v.e.name.." / "..v.crop)
+    end
   end
   if t==6800 then
     for i,e in ipairs(storage.assays) do assert(e.products_finished==(i==20 and 73 or 75),e.products_finished) end
