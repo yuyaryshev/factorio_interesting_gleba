@@ -45,6 +45,18 @@ function M.start()
       table.insert(storage.dryers,{e=e,crop=crop})
     end
   end
+  local crafter=assert(s.create_entity{name="character",position={0,57},force=f})
+  crafter.insert{name="iron-ore",count=10}
+  crafter.insert{name="copper-ore",count=9}
+  crafter.insert{name="jellynut-seed",count=1}
+  assert(crafter.get_craftable_count("ig-mineral-seed")==0)
+  crafter.insert{name="copper-ore",count=1}
+  assert(crafter.begin_crafting{recipe="ig-mineral-seed",count=1}==1)
+  storage.crafter=crafter
+  storage.seed=machine("ig-mineral-seed","assembling-machine-1")
+  give(storage.seed,"iron-ore",10)
+  give(storage.seed,"copper-ore",10)
+  give(storage.seed,"jellynut-seed",1)
   storage.soils={}
   for _,crop in ipairs{"yumako","jellynut"} do
     local name="artificial-"..crop.."-soil"
@@ -153,6 +165,10 @@ function M.tick(t)
     end
   end
   if t==700 then
+    assert(storage.crafter.get_item_count("ig-mineral-seed")==1)
+    assert(got(storage.seed,"ig-mineral-seed")==1)
+    assert(storage.seed.get_inventory(defines.inventory.crafter_input).is_empty())
+    report("mineral seed by hand and in assembler: 10 iron + 10 copper + 1 jellynut seed -> 1")
     for _,v in ipairs(storage.soils) do assert(got(v.e,v.name)==v.count,v.name) end
     report("both soils 10/12")
     for b,pair in pairs(storage.metal) do

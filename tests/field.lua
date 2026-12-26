@@ -5,7 +5,9 @@ function F.start(s,t)
   local p=game.connected_players[1]
   local pos=t.position
   local f=game.forces.player
+  assert(not f.recipes["ig-mineral-seed"].enabled)
   f.technologies["planet-discovery-gleba"].researched=true
+  assert(f.recipes["ig-mineral-seed"].enabled)
   assert(not f.recipes["agricultural-tower"].enabled)
   assert(f.recipes["ig-sort"].enabled and f.recipes["ig-cold-fruit"].enabled)
   assert(not f.recipes.biochamber.enabled)

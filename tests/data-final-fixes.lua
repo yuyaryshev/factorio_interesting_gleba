@@ -6,6 +6,13 @@ end
 local function output(recipe,name) return find(r[recipe].results,name) end
 local function input(recipe,name) return find(r[recipe].ingredients,name) end
 
+local seed="ig-mineral-seed"
+assert(#r[seed].ingredients==3 and #r[seed].results==1)
+assert(input(seed,"iron-ore").amount==10 and input(seed,"copper-ore").amount==10)
+assert(input(seed,"jellynut-seed").amount==1 and output(seed,seed).amount==1)
+assert(r[seed].categories[1]=="crafting" and not r[seed].allow_productivity)
+assert(item[seed].plant_result=="ig-mineral-tree")
+
 local tree=data.raw.plant["ig-mineral-tree"]
 assert(tree.growth_ticks==18000 and #tree.variations==8 and #tree.growth_variations==8)
 for i,v in ipairs(tree.variations) do

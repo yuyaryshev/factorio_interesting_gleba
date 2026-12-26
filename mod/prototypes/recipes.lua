@@ -33,6 +33,11 @@ end
 local fruit="ig-mineral-fruit"
 local cold="ig-stabilized-nutrients"
 local jar="ig-pectin-barrel"
+-- Existing saves may have generated all nearby wetlands before the mod was installed.
+recipe(early,"mineral-seed",{"crafting"},1,{
+  solid("iron-ore",10),solid("copper-ore",10),solid("jellynut-seed")
+},{exact("ig-mineral-seed")})
+
 local split=recipe(early,"sort",{"advanced-crafting"},1,{solid(fruit)},{
   solid("coal",2,0.6),solid("stone",2,0.32),solid("iron-ore",2,0.26),
   solid("copper-ore",2,0.2),solid("sulfur",1,0.04),solid("uranium-ore",25,0.001)})

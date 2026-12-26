@@ -1,5 +1,5 @@
 local pages={
-  {"intro","harvest","tower","fuel","pectin","cake","power","economy","dry","bioflux","science","travel","eggs","bacteria","rocket","limit","spoil"},
+  {"intro","harvest","seed","tower","fuel","pectin","cake","power","economy","dry","bioflux","science","travel","eggs","bacteria","rocket","limit","spoil"},
   {"surplus","compare","save-fruit","save-jelly","save-flux","no-ship","odds","unseal","restart","warning"}
 }
 local function show(player,index,done)
