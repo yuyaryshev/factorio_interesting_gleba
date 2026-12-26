@@ -6,5 +6,5 @@
   "factorio_version": "2.1",
   "dependencies": ["base >= 2.1.28", "space-age >= 2.1.28"],
   "homepage": "https://github.com/yuyaryshev/factorio_interesting_gleba",
-  "description": "!!! Work In Progress !!! Not playtested yet !!!\nCan your factory survive a missed harvest? Interesting Gleba keeps spoilage in play and adds new mineral trees and extra processing steps. Fresh bioflux yields four times as many nutrients as dried bioflux, but the dried stuff keeps forever."
+  "description": "!!! Work In Progress !!! Not playtested yet !!!\nInteresting Gleba keeps spoilage in play and adds new mineral trees and extra processing steps. Fresh bioflux yields four times as many nutrients as dried bioflux, but the dried stuff keeps forever."
 }

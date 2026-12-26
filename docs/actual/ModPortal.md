@@ -1,6 +1,6 @@
 !!! Work In Progress !!! Not playtested yet !!!
 
-**Can your factory survive a missed harvest?** Interesting Gleba keeps spoilage in play and adds new mineral trees and extra processing steps. Fresh bioflux yields four times as many nutrients as dried bioflux, but the dried stuff keeps forever.
+Interesting Gleba keeps spoilage in play and adds new mineral trees and extra processing steps. Fresh bioflux yields four times as many nutrients as dried bioflux, but the dried stuff keeps forever.
 
 ![Eight mineral trees with copper, blue, charcoal and gold branches in the blue wetlands of Gleba](https://assets-mod.factorio.com/assets/326c06b9708f1565c137f52746ba4ffdda151f2b.png)
 
