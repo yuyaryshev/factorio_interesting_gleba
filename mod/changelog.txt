@@ -1,0 +1,7 @@
+---------------------------------------------------------------------------------------------------
+Version: 0.1.2
+Date: 2026-12-26
+  Changes:
+    - !!! Work In Progress !!! Not playtested yet !!!
+    - Added a WIP badge to the mod thumbnail and updated the mod descriptions.
+    - No gameplay changes since 0.1.1.

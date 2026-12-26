@@ -1,25 +1,21 @@
-**WIP — Work in progress. Back up your save before playing.** Balance and recipes may change. Multiplayer and compatibility with other mods are untested.
+!!! Work In Progress !!! Not playtested yet !!!
 
-**WIP — Мод в разработке. Перед игрой сделайте резервную копию сохранения.** Баланс и рецепты могут измениться. Сетевая игра и совместимость с другими модами пока не проверены.
+## From your first tree to agricultural science
 
-## Your first harvest
+1. **Harvest by hand.** Follow the small ore patches into Gleba’s blue wetlands. Cut down a mineral tree and keep the seed. Sort some fruit in an assembler for raw materials. Save the rest for fuel.
+2. **Make a fuel reserve.** In a second assembler, combine 2 mineral fruit, 8 ice and 6 carbon for 10 stabilized nutrients. Bring ice and carbon from orbit. This fuel lasts four hours.
+3. **Start a garden.** Mine an iron stromatolite to unlock agriculture. Harvest yumako and jellynuts, then return seeds to agricultural towers. Dry whole yumako in a furnace. Put fuel in stone and steel furnaces first.
+4. **Build a biochamber.** Make 10 ordinary nutrients from dried yumako to unlock it. You’ll need a pentapod egg to build one. Put stabilized nutrients in the fuel slot. Recipes that list nutrients still need ordinary ones.
+5. **Make fresh bioflux.** Process jellynuts into jelly and yumako into mash. Combine 12 jelly and 15 mash in the biochamber for a base yield of 4 bioflux.
+6. **Unlock agricultural science.** Turn some bioflux into ordinary nutrients. Reach 500 nutrients for artificial soil and 25 bioflux for bioflux processing. Once the prerequisites are complete, make 100 bioflux for agricultural science.
+7. **Make the first pack.** Select the agricultural science pack recipe in a fueled biochamber. Feed it 1 fresh bioflux and 1 pentapod egg. Ship the pack while it’s fresh.
 
-Requires **Factorio 2.1.28 or later in the 2.1 series and Space Age**. For the best start, install before generating Gleba. Existing terrain stays unchanged.
+## What else changes on Gleba?
 
-1. Look for tiny patches of mixed ores in the blue wetlands near your landing area. Cut down a mineral tree **by hand** and keep the seed. Each harvest releases 15 spores.
-2. Sort the fruit for resources or combine it with ice and carbon to make longer-lasting nutrients. Once you unlock agriculture, use a tower to replant the trees. Ore patches only appear when terrain first generates.
-3. Dry surplus yumako and bioflux in a furnace. Use pectin to ripen crops or add it to the regular artificial soil recipe for two extra tiles.
+- **Faster harvests.** Combine 4 jelly, 1 mineral fruit and 20 water for pectin. Fresher jelly yields more barrels. Carry a barrel and drag the pectin shortcut over a nearby growing tree to ripen it immediately.
+- **More soil.** Add 4 pectin barrels to either artificial soil recipe, keeping the nutrients and other ingredients, for 12 tiles instead of 10.
+- **Cheaper fuel.** Switch to 5 ordinary nutrients, 1 pectin barrel, 3 ice and 2 carbon for 10 stabilized nutrients. Each piece of jellynut press cake also makes 3 ordinary nutrients.
+- **Long-term storage.** Dry spare bioflux in a furnace. Five fresh bioflux yield 40 nutrients before productivity bonuses. Five dried bioflux yield 10 and keep indefinitely.
+- **Infrequent flights.** Early preservation consumes a science pack, liquid pectin and sulfuric acid. Each attempt gives either a preserved pack (20%) or spoilage (80%). Unpack with steam at the destination.
 
-Open the fruit shortcut or type `/ig-guide` for the in-game guide, storage comparisons and freshness challenge progress.
-
-## Первый урожай
-
-Нужны **Factorio от 2.1.28 в ветке 2.1 и Space Age**. Лучше установить мод до первой генерации Глебы. Уже созданные участки останутся без изменений.
-
-1. Ищите пёструю россыпь руды в синем болоте недалеко от места высадки. Срубите минеральное дерево **вручную** и сохраните семя. Каждый сбор даёт 15 спор.
-2. Отсортируйте плоды для добычи ресурсов или добавьте лёд и углерод для производства стабилизированных нутриентов. После открытия земледелия посадку можно поручить агробашне. Руда появляется только при первой генерации местности.
-3. Сушите излишки юмаки и биофлюкса в печах. Пектин ускоряет рост растений, а добавка к обычному рецепту искусственной почвы даёт две дополнительные клетки.
-
-Кнопка с плодом или команда `/ig-guide` открывает гайд, сравнение способов хранения и счётчик испытания на свежесть.
-
-[Report a bug / Сообщить об ошибке](https://github.com/yuyaryshev/factorio_interesting_gleba/issues)
+Open the fruit shortcut or type `/ig-guide` for the English or Russian field guide. Requires Space Age and Factorio 2.1.28 or later in the 2.1 series. Back up your save first. For the ore trail, install before generating Gleba.

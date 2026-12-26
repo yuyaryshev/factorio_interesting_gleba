@@ -1,10 +1,10 @@
 {
   "name": "interesting-gleba",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "title": "Interesting Gleba [WIP]",
   "author": "yuyaryshev",
   "factorio_version": "2.1",
   "dependencies": ["base >= 2.1.28", "space-age >= 2.1.28"],
   "homepage": "https://github.com/yuyaryshev/factorio_interesting_gleba",
-  "description": "WIP — Work in progress. Back up your save before trying this mod. Balance and recipes may change. Harvest mineral trees by hand, dry crops in furnaces and restart stalled biochambers on Gleba. English and Russian guides included."
+  "description": "!!! Work In Progress !!! Not playtested yet !!!\nHarvest mineral trees by hand, dry surplus crops in furnaces and keep a reserve of fuel to restart your biochambers. Follow the in-game guide to your first agricultural science pack. Back up your save before trying the mod."
 }
