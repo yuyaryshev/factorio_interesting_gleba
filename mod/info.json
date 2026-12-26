@@ -6,5 +6,5 @@
   "factorio_version": "2.1",
   "dependencies": ["base >= 2.1.28", "space-age >= 2.1.28"],
   "homepage": "https://github.com/yuyaryshev/factorio_interesting_gleba",
-  "description": "!!! Work In Progress !!! Not playtested yet !!!\nHarvest mineral trees by hand, dry surplus crops in furnaces and keep a reserve of fuel to restart your biochambers. Follow the in-game guide to your first agricultural science pack. Back up your save before trying the mod."
+  "description": "!!! Work In Progress !!! Not playtested yet !!!\nCan your factory survive a missed harvest? Interesting Gleba keeps spoilage in play and adds new mineral trees and extra processing steps. Fresh bioflux yields four times as many nutrients as dried bioflux, but the dried stuff keeps forever."
 }
